@@ -1,0 +1,38 @@
+@model List<Shop.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+
+<form method="get" asp-action="Index">
+    <input name="search" placeholder="Search products" />
+    <button type="submit">Search</button>
+</form>
+
+<p>
+    <a asp-action="Index">All</a>
+    @foreach (var c in (List<string>)ViewBag.Categories)
+    {
+        <span> | </span><a asp-action="Index" asp-route-category="@c">@c</a>
+    }
+</p>
+
+@if (!Model.Any())
+{
+    <p>No products found</p>
+}
+else
+{
+    <table>
+        <tr><th>Name</th><th>Price</th><th>Category</th></tr>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@p.Id">@p.Name</a></td>
+                <td>@p.Price EGP</td>
+                <td>@p.Category</td>
+            </tr>
+        }
+    </table>
+}
